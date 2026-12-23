@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Writes Formula/golyze.rb for the latest release of golyze, after verifying
-# that golyze's own workflow built its files. Never goes back to an older version.
+# that golyze's own workflow built its files. Never goes back to an older
+# version. With --rewrite, writes the formula of the current version again.
 set -euo pipefail
 src=wadackel/attest-lab
 formula=Formula/golyze.rb
@@ -15,8 +16,12 @@ current=
 if [ -e "$formula" ]; then
   current=$(sed -n 's#.*/download/v\([^/]*\)/.*#\1#p' "$formula" | head -n 1)
 fi
-if [ "$(printf '%s\n' "$current" "$version" | sort -V | tail -n 1)" = "$current" ]; then
+if [ "$current" = "$version" ] && [ "${1:-}" != --rewrite ]; then
   echo "golyze $current is current"
+  exit 0
+fi
+if [ "$(printf '%s\n' "$current" "$version" | sort -V | tail -n 1)" != "$version" ]; then
+  echo "golyze $current is newer than $version"
   exit 0
 fi
 
@@ -29,10 +34,12 @@ for f in "$dir"/*.tar.gz; do
 done
 sum() { shasum -a 256 "$dir/golyze_$1.tar.gz" | cut -d' ' -f1; }
 url="https://github.com/$src/releases/download/$tag/golyze"
-# An assignment stops the script when a file is missing; inside the text below
-# it would only leave the checksum empty.
-darwin_arm64=$(sum darwin_arm64) darwin_amd64=$(sum darwin_amd64)
-linux_arm64=$(sum linux_arm64) linux_amd64=$(sum linux_amd64)
+# Only the last command substitution of a line stops the script when its file
+# is missing.
+darwin_arm64=$(sum darwin_arm64)
+darwin_amd64=$(sum darwin_amd64)
+linux_arm64=$(sum linux_arm64)
+linux_amd64=$(sum linux_amd64)
 
 mkdir -p Formula
 cat > "$formula" <<RUBY
@@ -71,7 +78,7 @@ class Golyze < Formula
 
   def caveats
     <<~EOS
-      golyze runs the go command, which this formula does not install.
+      golyze needs the go command, which this formula does not install.
     EOS
   end
 
