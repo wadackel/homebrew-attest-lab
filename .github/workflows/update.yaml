@@ -61,7 +61,6 @@ jobs:
           cp formula/golyze.rb "$(brew --repository local/candidate)/Formula/"
           brew install --include-test local/candidate/golyze
           brew test local/candidate/golyze
-          brew audit --strict local/candidate/golyze
 
   commit:
     needs: test

@@ -41,6 +41,8 @@ class Golyze < Formula
   homepage "https://github.com/$src"
   license "GPL-3.0-only"
 
+  depends_on "go" => :test
+
   on_macos do
     on_arm do
       url "${url}_darwin_arm64.tar.gz"
@@ -61,8 +63,6 @@ class Golyze < Formula
       sha256 "$linux_amd64"
     end
   end
-
-  depends_on "go" => :test
 
   def install
     bin.install "golyze"
