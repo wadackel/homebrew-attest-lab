@@ -10,22 +10,22 @@ class Attestlab < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/wadackel/attest-lab/releases/download/v0.2.1/attestlab_darwin_arm64.tar.gz"
-      sha256 "2914827eb169b04bc3dbf9e37346216ea64bc4c3a751341bcd9e1b24fcaae003"
+      url "https://github.com/wadackel/attest-lab/releases/download/v0.3.0/attestlab_darwin_arm64.tar.gz"
+      sha256 "c14fd4f649b18193be1f9a614184150f34cf095ba7aa822523dbeda5de4d3c68"
     end
     on_intel do
-      url "https://github.com/wadackel/attest-lab/releases/download/v0.2.1/attestlab_darwin_amd64.tar.gz"
-      sha256 "66ad827a75b97f5de5373aee2b0fe8eaf0ba4e8dbb6812b80576165858783f85"
+      url "https://github.com/wadackel/attest-lab/releases/download/v0.3.0/attestlab_darwin_amd64.tar.gz"
+      sha256 "87f6d61df84b735f3e6652d89297504e12c91d54165ebb9cd1895ef282e34a44"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/wadackel/attest-lab/releases/download/v0.2.1/attestlab_linux_arm64.tar.gz"
-      sha256 "1fbd00f08c5578c4700dcc20d4d6e9fd6b7e826e04647b580ac0807125d20f52"
+      url "https://github.com/wadackel/attest-lab/releases/download/v0.3.0/attestlab_linux_arm64.tar.gz"
+      sha256 "7154f47a262b7ec392042ff83774c75c4f47a596940db41dae2be1b2c5fccfcd"
     end
     on_intel do
-      url "https://github.com/wadackel/attest-lab/releases/download/v0.2.1/attestlab_linux_amd64.tar.gz"
-      sha256 "e234bc29d9e1c978b8521ce64b4c78c8a8d7c50bb48c539dcb0a052b6bb7a308"
+      url "https://github.com/wadackel/attest-lab/releases/download/v0.3.0/attestlab_linux_amd64.tar.gz"
+      sha256 "2b41d76911da46c5d346f978988a902286c00fbd18dee582e579e052e98aa8b4"
     end
   end
 
