@@ -4,7 +4,7 @@ set -euo pipefail
 src=wadackel/attest-lab formula=Formula/attestlab.rb
 tag=${1:-$(gh api "repos/$src/releases/latest" -q .tag_name)}
 version=${tag#v}
-current=$(sed -n 's/^  version "\(.*\)"$/\1/p' "$formula" 2>/dev/null || true)
+current=$(sed -n 's#.*/download/v\([^/]*\)/.*#\1#p' "$formula" 2>/dev/null | head -1 || true)
 if [ "$(printf '%s\n' "$current" "$version" | sort -V | tail -1)" = "$current" ]; then
   echo "attestlab $current is current"
   exit 0
@@ -23,8 +23,12 @@ cat > "$formula" <<RUBY
 class Attestlab < Formula
   desc "Sample for trying a release pipeline"
   homepage "https://github.com/$src"
-  version "$version"
   license :public_domain
+
+  head do
+    url "https://github.com/$src.git", branch: "main"
+    depends_on "go" => :build
+  end
 
   on_macos do
     on_arm do
@@ -47,10 +51,6 @@ class Attestlab < Formula
     end
   end
 
-  head do
-    url "https://github.com/$src.git", branch: "main"
-    depends_on "go" => :build
-  end
 
   def install
     if build.head?
