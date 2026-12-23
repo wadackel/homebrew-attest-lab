@@ -10,6 +10,7 @@ if [ "$(printf '%s\n' "$current" "$version" | sort -V | tail -1)" = "$current" ]
   exit 0
 fi
 dir=$(mktemp -d)
+mkdir -p Formula
 gh release download "$tag" --repo "$src" --pattern '*.tar.gz' --dir "$dir"
 for f in "$dir"/*.tar.gz; do
   gh release verify-asset "$tag" "$f" --repo "$src"
