@@ -7,22 +7,22 @@ class Golyze < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/wadackel/attest-lab/releases/download/v0.0.4/golyze_darwin_arm64.tar.gz"
-      sha256 "a41e2f4323c083a16a5a8bd6a79fa86359e83bb81946b2bbb97392257c8e63fd"
+      url "https://github.com/wadackel/attest-lab/releases/download/v0.0.5/golyze_darwin_arm64.tar.gz"
+      sha256 "8474db2919a2da3304e2e00f9932cd2eeb584867d317371f3eb3c203fe0baf71"
     end
     on_intel do
-      url "https://github.com/wadackel/attest-lab/releases/download/v0.0.4/golyze_darwin_amd64.tar.gz"
-      sha256 "9e83f97cfb7b21133ccc3f82b5cb735f524554153541388cc7fcabcc6d4ec555"
+      url "https://github.com/wadackel/attest-lab/releases/download/v0.0.5/golyze_darwin_amd64.tar.gz"
+      sha256 "981cd56127d9a52219c3d3d7c328bbe1673cf1540b7999d9c5873a01f9712d20"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/wadackel/attest-lab/releases/download/v0.0.4/golyze_linux_arm64.tar.gz"
-      sha256 "9c811b4e56488efc5d686c73c2157c541906c771bec4402be0f05ec9d264e65c"
+      url "https://github.com/wadackel/attest-lab/releases/download/v0.0.5/golyze_linux_arm64.tar.gz"
+      sha256 "68ecda5c1954becc12ff434b6308505c4d2509a54b031c8383942c7a7ba896d6"
     end
     on_intel do
-      url "https://github.com/wadackel/attest-lab/releases/download/v0.0.4/golyze_linux_amd64.tar.gz"
-      sha256 "714ef50bb3c698a1a0de2f87487f753e5f03d14ae102f9b2f0019fbe22934d03"
+      url "https://github.com/wadackel/attest-lab/releases/download/v0.0.5/golyze_linux_amd64.tar.gz"
+      sha256 "111761c7d526dda67293fabeef521039d66bf20a0df9ec3c377441efb82fdc86"
     end
   end
 
