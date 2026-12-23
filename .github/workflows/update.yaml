@@ -34,6 +34,7 @@ jobs:
     needs: verify
     if: needs.verify.outputs.changed
     strategy:
+      fail-fast: false
       matrix:
         os: [macos-15, ubuntu-24.04]
     runs-on: ${{ matrix.os }}

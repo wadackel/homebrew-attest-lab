@@ -51,7 +51,6 @@ class Attestlab < Formula
     end
   end
 
-
   def install
     if build.head?
       system "go", "build", "-trimpath", "-ldflags", "-s -w", "-o", bin/"attestlab", "./cmd/attestlab"
