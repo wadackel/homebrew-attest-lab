@@ -1,0 +1,38 @@
+name: Try
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  brew:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+    steps:
+      - run: |
+          set +e
+          if [ -d /home/linuxbrew/.linuxbrew/bin ]; then PATH=/home/linuxbrew/.linuxbrew/bin:$PATH; fi
+          brew tap wadackel/attest-lab; d=$(brew --repository wadackel/attest-lab)
+          git -C "$d" checkout -q 4dea1e0
+          brew install wadackel/attest-lab/attestlab; echo "R install: exit $? $(attestlab)"
+          git -C "$d" checkout -q main
+          brew upgrade attestlab; echo "R upgrade: exit $? $(attestlab)"
+          brew test attestlab; echo "R test: exit $?"
+          if [ "$RUNNER_OS" = macOS ]; then echo "R formula quarantine: $(xattr -p com.apple.quarantine "$(readlink -f "$(which attestlab)")" 2>&1)"; fi
+          brew uninstall attestlab; brew install --HEAD wadackel/attest-lab/attestlab; echo "R HEAD: exit $? $(attestlab)"
+          brew uninstall attestlab
+          brew tap-new --no-git local/c; c=$(brew --repository local/c); mkdir -p "$c/Casks"
+          case $RUNNER_OS in macOS) p=darwin_arm64;; *) p=linux_amd64;; esac
+          u=https://github.com/wadackel/attest-lab/releases/download/v0.2.0/attestlab_$p.tar.gz
+          s=$(curl -sL "$u" | shasum -a 256 | cut -d' ' -f1)
+          printf 'cask "attestlab-c" do\n  version "0.2.0"\n  sha256 "%s"\n  url "%s"\n  name "attestlab"\n  desc "Sample"\n  homepage "https://github.com/wadackel/attest-lab"\n  binary "attestlab"\nend\n' "$s" "$u" > "$c/Casks/attestlab-c.rb"
+          brew install --cask local/c/attestlab-c; echo "R cask: exit $?"
+          b=$(readlink -f "$(which attestlab)")
+          if [ "$RUNNER_OS" = macOS ]; then echo "R cask quarantine: $(xattr -p com.apple.quarantine "$b" 2>&1)"; echo "R gatekeeper: $(spctl --status 2>&1) / $(spctl -a -t exec -vv "$b" 2>&1 | head -1)"; fi
+          timeout 20 attestlab; echo "R cask run: exit $?"
+          GOPRIVATE=github.com/wadackel/attest-lab GOBIN=/tmp/b go install github.com/wadackel/attest-lab/cmd/attestlab@main; echo "R go install @main: exit $? $(/tmp/b/attestlab)"
+          GOPRIVATE=github.com/wadackel/attest-lab GOBIN=/tmp/b go install github.com/wadackel/attest-lab/cmd/attestlab@latest; echo "R go install @latest: exit $? $(/tmp/b/attestlab)"
