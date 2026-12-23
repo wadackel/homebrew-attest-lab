@@ -33,7 +33,7 @@ class Golyze < Formula
 
   def caveats
     <<~EOS
-      golyze runs the go command, which this formula does not install.
+      golyze needs the go command, which this formula does not install.
     EOS
   end
 
